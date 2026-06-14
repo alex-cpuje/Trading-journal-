@@ -727,12 +727,14 @@ function renderDashboard(){
   const list=filtered();
   const s=computeStats(list);
   const none=!s.count;
-  const pnlCard=`<div class="card" style="display:flex;flex-direction:column;justify-content:center;padding:20px">
+  const pnlCard=`<div class="card" style="display:flex;flex-direction:column;padding:18px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
       <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">${t("net_pnl")}</div>
       <span style="background:var(--panel2);color:var(--muted);font-size:10px;padding:2px 9px;border-radius:20px">${s.count}</span>
     </div>
-    <div class="${none?"neu":cls(s.net)}" style="font-size:34px;letter-spacing:-.5px;line-height:1.1">${none?"—":fmtSigned(s.net)}</div>
+    <div style="flex:1;display:flex;align-items:center;justify-content:center">
+      <div class="${none?"neu":cls(s.net)}" style="font-size:34px;letter-spacing:-.5px;line-height:1.1">${none?"—":fmtSigned(s.net)}</div>
+    </div>
   </div>`;
   return`<div class="dash-top">${pnlCard}${buildPfGauge(s,none)}${buildWinDonut(s,none)}${buildAvgBars(s,none)}</div>
     <div class="dash-bottom">
